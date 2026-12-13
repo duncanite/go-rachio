@@ -76,25 +76,6 @@ type Client struct {
 	held func() *secrets
 }
 
-// Format keeps what a Client holds out of a formatted value, whatever
-// the verb, and whether the Client is held by value or by pointer.
-func (Client) Format(state fmt.State, _ rune) { _, _ = io.WriteString(state, "rachio client") }
-
-// secrets is what a Client must not show, the key, with what it learned
-// along the way.
-type secrets struct {
-	key string
-
-	mu     sync.Mutex
-	person string
-	limit  Limit
-	seen   bool
-
-	// asking is held while the account's id is asked for, so that it is
-	// asked once however many callers want it.
-	asking sync.Mutex
-}
-
 // New is a client for the account the API key belongs to: the key the
 // Rachio app gives, the whole account's. Nothing is sent until a method is
 // called.
@@ -116,6 +97,25 @@ func New(key string, opts Options) *Client {
 	}
 
 	return client
+}
+
+// Format keeps what a Client holds out of a formatted value, whatever
+// the verb, and whether the Client is held by value or by pointer.
+func (Client) Format(state fmt.State, _ rune) { _, _ = io.WriteString(state, "rachio client") }
+
+// secrets is what a Client must not show, the key, with what it learned
+// along the way.
+type secrets struct {
+	key string
+
+	mu     sync.Mutex
+	person string
+	limit  Limit
+	seen   bool
+
+	// asking is held while the account's id is asked for, so that it is
+	// asked once however many callers want it.
+	asking sync.Mutex
 }
 
 // Limit is the account's daily count of requests, as the last answer's
