@@ -1,0 +1,11 @@
+description: "A Go library and command for Rachio irrigation controllers over Rachio's public cloud API: controllers, zones, schedules, what waters now, history, and the commands to water, stop, delay and stand by"
+topics:
+  - api-client
+  - cli
+  - go
+  - golang
+  - home-automation
+  - irrigation
+  - rachio
+  - smart-home
+  - sprinkler
